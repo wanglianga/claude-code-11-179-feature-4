@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: street-dispatch-179:latest
-    container_name: street-dispatch-179
+    image: street-dispatch-179-4:latest
+    container_name: street-dispatch-179-4
     ports:
       - "8080:8080"
     restart: unless-stopped

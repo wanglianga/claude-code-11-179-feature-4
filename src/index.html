@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e79">
+<title>街区派送 · 街口工作台</title>
+<style>
+  :root{
+    --ink:#1c2733; --muted:#5d6b7a; --line:#dce3ea; --bg:#eef2f6; --card:#ffffff;
+    --brand:#1f4e79; --brand-2:#2f7bb8; --ok:#1a7f4b; --ok-bg:#e3f5ec;
+    --warn:#b3541e; --warn-bg:#fdeee2; --danger:#b42318; --danger-bg:#fdecea;
+    --chip:#eef4fb; --radius:14px; --shadow:0 2px 10px rgba(20,40,70,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink); background:var(--bg);
+  }
+  #app.phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding:0 12px 28px}
+  .topbar{padding:16px 2px 10px}
+  .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  h1{font-size:22px;margin:0;letter-spacing:1px;color:var(--brand)}
+  .courier-badge{font-size:12px;color:var(--brand);background:#e3edf7;border:1px solid #c9dcef;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .subtitle{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:12px 0}
+  .panel h2{font-size:15.5px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sample-btn{
+    display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+    min-height:52px;padding:8px 12px;border:1px solid #c6d4e2;border-radius:12px;
+    background:linear-gradient(180deg,#ffffff,#f3f7fb);color:var(--ink);
+    font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;
+    transition:transform .05s ease,border-color .15s ease,background .15s ease;
+  }
+  .sample-btn:active{transform:scale(.975);border-color:var(--brand-2)}
+  .sample-btn .btn-main{font-size:15px;font-weight:600}
+  .sample-btn .btn-sub{font-size:11.5px;color:var(--muted)}
+  .sample-btn[data-kind="unknown"]{border-color:#e6c3a8;background:linear-gradient(180deg,#fff,#fdf3ea)}
+  .query-status{min-height:20px;font-size:13px;color:var(--brand-2);margin:10px 2px 0}
+  .query-status.err{color:var(--danger)}
+  .result-output{display:block;margin-top:8px;min-height:0}
+  .guide-card{border-radius:12px;padding:12px;border:1px solid var(--line);animation:fadein .12s ease}
+  .guide-card.ok{background:var(--ok-bg);border-color:#bfe3d0}
+  .guide-card.review{background:var(--warn-bg);border-color:#f0d2b8}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .guide-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .code-badge{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 10px;border-radius:8px;
+    background:var(--brand);color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px}
+  .code-badge.warn{background:var(--warn)}
+  .guide-head strong{font-size:16px}
+  .pill{font-size:11.5px;border-radius:999px;padding:2px 9px;font-weight:600}
+  .pill-ok{background:var(--ok);color:#fff}
+  .pill-warn{background:var(--warn);color:#fff}
+  .guide-text{margin:8px 0 4px;font-size:14.5px}
+  .guide-basis{margin:6px 0;font-size:13px;color:#33414f;background:rgba(255,255,255,.65);border-radius:8px;padding:7px 9px}
+  .guide-addr{margin:4px 0;font-size:12.5px;color:var(--muted)}
+  .guide-meta{margin-top:8px;font-size:12px;color:var(--brand);font-variant-numeric:tabular-nums}
+  .candidates{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .chip{font-size:12.5px;background:#fff;border:1px solid #e3c3a7;color:var(--warn);border-radius:999px;padding:3px 10px}
+  .action-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .action-row button{min-height:46px;border-radius:11px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;touch-action:manipulation;border:1px solid transparent}
+  #map{background:var(--brand);color:#fff}
+  #adjacent{background:#fff;color:var(--brand);border-color:var(--brand-2)!important}
+  #sign{background:var(--ok);color:#fff}
+  #audit{background:#fff;color:#6b46c1;border-color:#c9b8f0!important;grid-column:span 1}
+  .action-row{grid-template-columns:1fr 1fr;}
+  #sign,#audit{grid-column:span 1}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .btn-warn{margin-top:6px;min-height:42px;padding:0 16px;border-radius:10px;border:none;background:var(--warn);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .btn-mini{font-size:12px;font-weight:500;padding:3px 10px;min-height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--brand);cursor:pointer}
+  .mapview{margin-top:4px}
+  .map-loading,.map-error{padding:22px 10px;text-align:center;color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:12px}
+  .map-error{color:var(--danger);border-color:#f0c4c0;background:var(--danger-bg)}
+  .map-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .map-head{padding:9px 12px;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line)}
+  .map-head strong{font-size:14.5px;color:var(--brand)}
+  .map-meta{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .canvas-wrap{position:relative;width:100%;aspect-ratio:720/460;background:#f4f6f9;overflow:hidden}
+  #street-canvas{display:block;width:100%;height:100%}
+  .map-marker{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;
+    min-height:40px;padding:4px 10px 4px 8px;border-radius:999px;border:2px solid #fff;
+    font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(20,40,70,.28);
+    touch-action:manipulation;white-space:nowrap}
+  .map-marker::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+  .marker-current{background:var(--brand);color:#fff}
+  .marker-adjacent{background:#fff;color:var(--brand);border-color:var(--brand-2)}
+  .map-entrance-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+  .entrance-btn{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#f7fafc;
+    font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;text-align:center;touch-action:manipulation}
+  .entrance-btn.primary{border-color:var(--brand-2);color:var(--brand);background:#eef5fc}
+  .geo-output{display:block;margin-top:10px;font-size:13.5px;color:#33414f;min-height:22px;background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .receipt-output{display:block}
+  .receipt-card{border:1px solid #bfe3d0;background:var(--ok-bg);border-radius:12px;padding:12px;font-size:13.5px}
+  .receipt-card h3{margin:0 0 6px;font-size:15px;color:var(--ok);display:flex;align-items:center;gap:6px}
+  .receipt-row{display:flex;gap:8px;margin:3px 0}
+  .receipt-row .k{color:var(--muted);flex:0 0 76px}
+  .receipt-row .v{font-weight:600;word-break:break-all}
+  .receipt-location{margin-top:8px;padding:9px 10px;border-radius:9px;background:#fff;border:1px solid #bfe3d0;font-weight:700;color:var(--ok)}
+  .receipt-blocked{border:1px solid #f0d2b8;background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px;font-size:13.5px;font-weight:600}
+  .receipt-hint{color:var(--muted);font-size:13px}
+  .audit-panel .timeline{list-style:none;margin:0 0 10px;padding:0;border-left:3px solid #c9b8f0}
+  .audit-panel .timeline li{position:relative;padding:2px 0 8px 14px;font-size:13px}
+  .audit-panel .timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:10px;height:10px;border-radius:50%;background:#6b46c1}
+  .audit-panel .timeline .t-date{font-weight:700;color:#6b46c1;font-variant-numeric:tabular-nums}
+  .plate-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:10px}
+  .plate-table th,.plate-table td{border:1px solid var(--line);padding:5px 7px;text-align:left}
+  .plate-table th{background:#f5f3ff;color:#553c9a}
+  .audit-record{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:#fbfaff}
+  .audit-record .ar-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:13.5px}
+  .retain-badge{font-size:11.5px;background:var(--ok);color:#fff;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .retain-badge.bad{background:var(--danger)}
+  .audit-record p{margin:5px 0;font-size:12.8px}
+  .audit-policy{font-size:12px;color:#553c9a;background:#f5f3ff;border-radius:8px;padding:8px 10px}
+  .journal-panel{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+  .journal-row{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12.5px;background:#fbfcfe}
+  .journal-row .j-id{font-weight:700}
+  .j-status{font-size:11px;border-radius:999px;padding:2px 8px;background:#e3edf7;color:var(--brand);white-space:nowrap}
+  .j-status.signed{background:var(--ok-bg);color:var(--ok)}
+  .j-status.pending_review{background:var(--warn-bg);color:var(--warn)}
+  .metrics-panel summary{cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink);padding:2px 0;list-style-position:inside}
+  .metrics-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  .metrics-table th,.metrics-table td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+  .metrics-table th:first-child,.metrics-table td:first-child{text-align:left}
+  .metrics-table th{background:#f2f6fa;color:var(--brand)}
+  .metrics-note{font-size:11.5px;color:var(--muted);margin:8px 2px 0}
+  /* --- 临时绕行（179-4） -------------------------------------------------- */
+  .road-status{margin:2px 0 10px;font-size:13.5px;font-weight:600;border-radius:10px;padding:9px 11px;border:1px solid #c9dcef;background:#e3edf7;color:var(--brand)}
+  .road-status[data-entry="closed"]{background:var(--danger-bg);border-color:#f0c4c0;color:var(--danger)}
+  .road-status[data-entry="E1"]{background:var(--ok-bg);border-color:#bfe3d0;color:var(--ok)}
+  .detour-map-wrap{position:relative;width:100%;aspect-ratio:720/540;background:#eef2f6;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  .detour-map-wrap.dragging{cursor:grabbing}
+  #detour-canvas{display:block;width:100%;height:100%}
+  .pan-hint{position:absolute;right:8px;bottom:6px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.82);
+    border-radius:999px;padding:2px 9px;pointer-events:none}
+  .detour-map-wrap .map-marker{z-index:2}
+  .marker-e1{background:var(--brand);color:#fff}
+  .marker-s{background:#fff;color:var(--ok);border-color:#7fc79f}
+  .marker-n1{background:#fff;color:#6b46c1;border-color:#c9b8f0}
+  .road-closed .marker-e1,.road-closed .marker-s{opacity:.55;filter:grayscale(.4)}
+  .road-S .marker-e1{opacity:.7}
+  .road-S .marker-s{box-shadow:0 0 0 4px rgba(26,127,75,.22),0 2px 8px rgba(20,40,70,.28)}
+  .road-E1 .marker-e1{box-shadow:0 0 0 4px rgba(31,78,121,.22),0 2px 8px rgba(20,40,70,.28)}
+  .road-E1 .marker-s{opacity:.6}
+  .map-marker.selected{outline:3px solid #6b46c1;outline-offset:2px}
+  .map-marker .tag{position:absolute;top:-9px;right:-6px;background:#6b46c1;color:#fff;font-size:9.5px;
+    border-radius:999px;padding:1px 6px;font-weight:700}
+  .route-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .route-row .entrance-btn.active{border-color:#6b46c1;color:#6b46c1;background:#f5f3ff}
+  .drill-controls{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  #play-events{margin-top:0}
+  .drill-progress{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .detour-line{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--warn);background:#fff7ed;
+    border:1px dashed #e6c3a8;border-radius:9px;padding:7px 9px}
+  .detour-line.open{color:var(--ok);background:#eef9f2;border-color:#bfe3d0}
+  .detour-line.closed{color:var(--danger);background:var(--danger-bg);border-color:#f0c4c0}
+  #sign.sign-blocked{background:#8a94a0;color:#fff}
+  .receipt-detour{margin-top:6px;padding:8px 10px;border-radius:9px;background:#fff7ed;border:1px dashed #e6c3a8;
+    font-size:12.8px;color:var(--warn);font-weight:600}
+  .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:14px 0 4px}
+  .muted{color:var(--muted);font-size:13px}
+  @media (max-width:360px){ .btn-grid{grid-template-columns:1fr} .action-row{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<div id="app" class="phone">
+  <header class="topbar">
+    <div class="topbar-row">
+      <h1>街区派送</h1>
+      <span class="courier-badge">派送员 D179 · 测试工号免登录</span>
+    </div>
+    <p class="subtitle">街口工作台 · 390×844 移动终端 · 指引即时可达，历史街图分区按需下载</p>
+  </header>
+
+  <section class="panel" aria-labelledby="query-title">
+    <h2 id="query-title">试件查询 · 按签发日期辨认门牌归属</h2>
+    <div class="btn-grid">
+      <button id="old" class="sample-btn" type="button">
+        <span class="btn-main">柳巷旧单</span><span class="btn-sub">PKG-LX-OLD-01 · 2024-03-12 有日期</span>
+      </button>
+      <button id="new" class="sample-btn" type="button">
+        <span class="btn-main">柳巷现址</span><span class="btn-sub">PKG-LX-NEW-02 · 2025-11-08</span>
+      </button>
+      <button id="huai" class="sample-btn" type="button">
+        <span class="btn-main">槐巷旧单</span><span class="btn-sub">PKG-HX-OLD-03 · 2024-05-20 有日期</span>
+      </button>
+      <button id="unknown" class="sample-btn" type="button">
+        <span class="btn-main">日期不明</span><span class="btn-sub">PKG-UNKNOWN-04 · 缺签发日期</span>
+      </button>
+      <button id="reused" class="sample-btn" type="button">
+        <span class="btn-main">旧号重新分配</span><span class="btn-sub">PKG-LX-REUSE-05 · 2026-09-02</span>
+      </button>
+    </div>
+    <div id="query-status" class="query-status" role="status" aria-live="polite"></div>
+    <output id="result" class="result-output" aria-live="polite"></output>
+    <div class="action-row">
+      <button id="map" type="button">当前街图</button>
+      <button id="adjacent" type="button">相邻入口</button>
+      <button id="sign" type="button">确认签收</button>
+      <button id="audit" type="button">换牌复查</button>
+    </div>
+  </section>
+
+  <section class="panel" id="detour-panel" aria-labelledby="detour-title">
+    <h2 id="detour-title">临时绕行 · 围挡路况与街图</h2>
+    <div id="road-status" class="road-status" data-entry="S" role="status" aria-live="polite">路况加载中…</div>
+    <div class="detour-map-wrap road-S" id="detour-map-wrap" aria-label="临时绕行街图，可拖动平移">
+      <canvas id="detour-canvas" width="720" height="540"></canvas>
+      <button type="button" id="marker-e1" class="map-marker marker-e1" data-code="E1"
+              aria-label="可签入口 E1 主门">E1 主门</button>
+      <button type="button" id="marker-s" class="map-marker marker-s" data-code="S"
+              aria-label="可签入口 S 侧门">S 侧门</button>
+      <button type="button" id="marker-n1" class="map-marker marker-n1" data-code="N1"
+              aria-label="相邻入口 N1（观察对象）">N1 观察</button>
+      <span class="pan-hint">按住拖动可平移街图</span>
+    </div>
+    <div class="route-row">
+      <button type="button" id="route-north" class="entrance-btn">北线 · 街口→E1→N1</button>
+      <button type="button" id="route-south" class="entrance-btn">南线 · 街口→侧门 S（+80m）</button>
+    </div>
+    <output id="observe-info" class="geo-output" aria-live="polite">E1 / S 为本次可签入口；点选 N1 将其设为观察对象（不参与签收）。</output>
+    <div class="drill-controls">
+      <button type="button" id="play-events" class="btn-warn">▶ 播放 80 条路况通知（演练）</button>
+      <span id="drill-progress" class="drill-progress">演练未开始：当前为围挡初始路况 v0（侧门 S 通行）</span>
+    </div>
+  </section>
+
+  <section class="panel" id="map-panel" aria-labelledby="map-title">
+    <h2 id="map-title">街图分区 · 进入后可点开当前 / 相邻入口</h2>
+    <section id="mapview" class="mapview">
+      <p class="muted">尚未加载街图。查询得到入口指引后，点「当前街图」才会下载对应历史地图分区（每个分区约 15 KB，服务端模拟 450ms 响应）。</p>
+    </section>
+    <output id="geo" class="geo-output" aria-live="polite"></output>
+  </section>
+
+  <section class="panel" id="receipt-panel" aria-labelledby="receipt-title">
+    <h2 id="receipt-title">签收凭证 · 已签收件保留真实地点</h2>
+    <output id="receipt" class="receipt-output" aria-live="polite">
+      <p class="receipt-hint">在上方选择一件有确定归属的试件并点「确认签收」；待核单不可直接签收。</p>
+    </output>
+  </section>
+
+  <section class="panel" aria-labelledby="audit-title">
+    <h2 id="audit-title">签收后换牌复查</h2>
+    <div id="audit-panel" class="audit-panel">
+      <p class="muted">完成现场签收后点「换牌复查」：系统并排展示门牌换牌时间线、当前门牌映射与已签收记录的真实地点，只读比对、不改写凭证。</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="journal-title">
+    <h2 id="journal-title">站点台账 <button id="refresh-journal" class="btn-mini" type="button">刷新 /journal</button></h2>
+    <div id="journal-panel" class="journal-panel"><p class="muted">暂无上报记录。</p></div>
+  </section>
+
+  <details class="panel metrics-panel" id="metrics-panel" open>
+    <summary>核验记录：各步等待与地图响应数</summary>
+    <table class="metrics-table">
+      <thead>
+        <tr><th>步骤</th><th>等待 ms</th><th>本地图响应</th><th>累计地图响应</th></tr>
+      </thead>
+      <tbody id="metrics-tbody">
+        <tr><td>首查 · 柳巷旧单（有日期）</td><td id="m-first-wait">—</td><td id="m-first-delta">—</td><td id="m-first-total">0</td></tr>
+        <tr><td>打开街图 · 当前入口分区</td><td id="m-map-wait">—</td><td id="m-map-delta">—</td><td id="m-map-total">0</td></tr>
+        <tr><td>继续查看 · 相邻入口分区</td><td id="m-adj-wait">—</td><td id="m-adj-delta">—</td><td id="m-adj-total">0</td></tr>
+      </tbody>
+    </table>
+    <table class="metrics-table" id="drill-metrics-table">
+      <thead>
+        <tr><th>绕行演练指标</th><th>实测</th><th>阈值</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>路况通知 应用/合并/丢弃</td><td id="d-events">—</td><td>共 80 条</td></tr>
+        <tr><td>首→末通知窗口内地图实际更新</td><td id="d-updates">—</td><td>≤ 65 次</td></tr>
+        <tr><td>最长浏览器帧间隔</td><td id="d-framegap">—</td><td>≤ 100 ms</td></tr>
+        <tr><td>关键通知①两门关闭 → 文字指引 / 签收资格</td><td id="d-key-closed">—</td><td>≤ 180 ms</td></tr>
+        <tr><td>关键通知②主门恢复 → 文字指引 / 签收资格</td><td id="d-key-restored">—</td><td>≤ 180 ms</td></tr>
+      </tbody>
+    </table>
+    <p class="metrics-note" id="metrics-note">考核口径：冷开 390×844 Chromium，仅查有日期的柳巷旧单时，确认查询后首条可用指引须 ≤ 350ms，且指引出现前 /map-*.json 响应数为 0。</p>
+  </details>
+
+  <footer class="foot">街区派送修复版 · 题目模拟环境 · 站点只公开入口指引，签收真实地点永久留痕</footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

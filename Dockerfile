@@ -1,14 +1,18 @@
-# 街区派送网页（题目 179）一键启动镜像。
+# 街区派送网页（题目 179-4 · 临时绕行）一键启动镜像。
 # 服务端仅使用 Python 3.12 标准库（http.server + 领域逻辑），无需 pip 安装依赖；
-# 前端为 dist/ 下的原生 ES Module 静态页面 + 三个地图分区 JSON。
+# 前端发布版 dist/ 由 build.py 从 src/ + data/ 可重建生成（镜像内实际重建一次）。
 FROM python:3.12-slim
 
 WORKDIR /app
 
-# 先拷贝服务端与领域逻辑、复现入口
-COPY server.py domain.py lab.py /app/
-# 再拷贝前端构建产物（index.html / app.js / map-*.json）
-COPY dist /app/dist
+# 服务端、领域逻辑、复现入口与可重建构建脚本
+COPY server.py domain.py lab.py build.py /app/
+# 前端源码与归档数据（data/*.json 校验和与题目附件固定值一致）
+COPY src /app/src
+COPY data /app/data
+
+# 镜像内重建发布版：证明「可重建发布版」；重复构建产物逐字节一致
+RUN python build.py
 
 EXPOSE 8080
 

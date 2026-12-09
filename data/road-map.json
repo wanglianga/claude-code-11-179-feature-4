@@ -1,0 +1,1 @@
+{"site": "柳巷 38 号", "baseEntrance": "E1", "observeEntrance": "N1", "extraDistanceMeters": 80, "points": {"E1": [100, 62], "S": [100, 138], "N1": [180, 36]}, "routes": {"north": [[0, 62], [100, 62], [150, 36], [180, 36]], "south": [[0, 62], [0, 138], [100, 138]]}}

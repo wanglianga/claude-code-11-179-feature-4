@@ -1,13 +1,18 @@
 {
-  "generatedAt": "2026-12-09T03:03:37.574Z",
+  "generatedAt": "2026-12-09T08:58:33.465Z",
   "environment": {
     "viewport": "390x844",
     "mobileEmulation": "iPhone 13 (isMobile/hasTouch, DSF3)",
     "chromium": "159.0.8154.6",
     "node": "v22.14.0",
-    "baseUrl": "http://127.0.0.1:46533"
+    "baseUrl": "http://127.0.0.1:44359"
   },
-  "thresholdMs": 350,
+  "thresholdMs": {
+    "firstGuidance": 350,
+    "mapUpdatesInWindow": 65,
+    "frameGap": 100,
+    "keyLatency": 180
+  },
   "checks": [
     {
       "name": "冷开加载后、查询前地图分区响应数为 0",
@@ -17,22 +22,22 @@
     {
       "name": "首查指引编码为 E1（柳巷旧单按 2024-03 签发归属 E1）",
       "pass": true,
-      "detail": "{\"orderId\":\"PKG-LX-OLD-01\",\"kind\":\"old\",\"code\":\"E1\",\"pending\":false,\"latencyMs\":204}"
+      "detail": "{\"orderId\":\"PKG-LX-OLD-01\",\"kind\":\"old\",\"code\":\"E1\",\"pending\":false,\"latencyMs\":204,\"effective\":\"S\"}"
     },
     {
       "name": "首条可用指引在确认查询后 ≤350ms（页面内计时，题面口径）",
       "pass": true,
-      "detail": "204ms（网络层 old 请求 203ms，主要为服务端 200ms 模拟延迟）"
+      "detail": "204ms（网络层 old 请求 202ms，主要为服务端 200ms 模拟延迟）"
     },
     {
       "name": "首查网络请求确为 /lookup?kind=old 且耗时与 200ms 节拍一致（未等待地图）",
       "pass": true,
-      "detail": "networkOldMs=203"
+      "detail": "networkOldMs=202"
     },
     {
       "name": "外部墙钟（Playwright 可信点击+轮询，含动作调度开销）为合理上限 ≤800ms",
       "pass": true,
-      "detail": "253ms"
+      "detail": "239ms"
     },
     {
       "name": "首条指引出现前 /map-*.json 响应数为 0",
@@ -47,12 +52,12 @@
     {
       "name": "打开街图等待约 450ms 且记录到等待值",
       "pass": true,
-      "detail": "457ms"
+      "detail": "476ms"
     },
     {
       "name": "打开街图本步地图响应数=1（/map-e1.json）",
       "pass": true,
-      "detail": "{\"waitMs\":457,\"delta\":1,\"total\":1,\"partition\":\"e1\"}"
+      "detail": "{\"waitMs\":476,\"delta\":1,\"total\":1,\"partition\":\"e1\"}"
     },
     {
       "name": "打开街图后累计地图响应=1",
@@ -62,7 +67,7 @@
     {
       "name": "网络层确实收到 /map-e1.json 200",
       "pass": true,
-      "detail": "{\"url\":\"/map-e1.json\",\"status\":200,\"t\":1796785411743}"
+      "detail": "{\"url\":\"/map-e1.json\",\"status\":200,\"t\":1796806703451}"
     },
     {
       "name": "街图内可点开当前入口 E1 并显示指引",
@@ -77,12 +82,12 @@
     {
       "name": "查看相邻入口等待约 450ms",
       "pass": true,
-      "detail": "458ms"
+      "detail": "463ms"
     },
     {
       "name": "相邻入口本步地图响应数=1（/map-next.json）",
       "pass": true,
-      "detail": "{\"waitMs\":458,\"delta\":1,\"total\":2,\"partition\":\"next\"}"
+      "detail": "{\"waitMs\":463,\"delta\":1,\"total\":2,\"partition\":\"next\"}"
     },
     {
       "name": "查看相邻入口后累计地图响应=2",
@@ -92,7 +97,7 @@
     {
       "name": "网络层确实收到 /map-next.json 200",
       "pass": true,
-      "detail": "{\"url\":\"/map-next.json\",\"status\":200,\"t\":1796785412980}"
+      "detail": "{\"url\":\"/map-next.json\",\"status\":200,\"t\":1796806704654}"
     },
     {
       "name": "相邻分区内可点开 N1 入口",
@@ -117,7 +122,7 @@
     {
       "name": "竞态：网络层可见 old 响应晚于 huai 响应（两次响应确在途）",
       "pass": true,
-      "detail": "old@1796785413699 huai@1796785413591"
+      "detail": "old@1796806705352 huai@1796806705242"
     },
     {
       "name": "竞态过程无页面 JS 错误",
@@ -127,7 +132,7 @@
     {
       "name": "冷首查重复#1 ≤350ms 且零地图",
       "pass": true,
-      "detail": "app=203ms wall=258ms maps=0"
+      "detail": "app=203ms wall=239ms maps=0"
     },
     {
       "name": "冷首查重复#2 ≤350ms 且零地图",
@@ -152,42 +157,162 @@
     {
       "name": "待核记录已 POST /sync 并出现在 /journal（status=pending_review）",
       "pass": true,
-      "detail": "{\"id\":\"PKG-UNKNOWN-04\",\"kind\":\"unknown\",\"orderTitle\":\"日期不明单\",\"printedAddress\":\"12 号（街名与签发日期均缺失）\",\"issueDate\":null,\"candidates\":[\"E1\",\"E2\",\"H1\"],\"status\":\"pending_review\",\"submittedBy\":\"D179（派送员）\",\"submittedAt\":\"2026-12-09T03:03:35.768Z\",\"booked\":1796785415770}"
+      "detail": "{\"id\":\"PKG-UNKNOWN-04\",\"kind\":\"unknown\",\"orderTitle\":\"日期不明单\",\"printedAddress\":\"12 号（街名与签发日期均缺失）\",\"issueDate\":null,\"candidates\":[\"E1\",\"E2\",\"H1\"],\"status\":\"pending_review\",\"submittedBy\":\"D179（派送员）\",\"submittedAt\":\"2026-12-09T08:58:27.392Z\",\"booked\":1796806707394}"
     },
     {
-      "name": "签收凭证出现且单号正确",
+      "name": "待核套件无页面 JS 错误",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "签收凭证保留真实地点「柳巷 38 号 E1（原柳巷旧 12 号…）」",
+      "name": "演练初始路况为围挡 v0/S（侧门可通行）",
       "pass": true,
-      "detail": "真实地点：柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）"
+      "detail": "state={\"rev\":0,\"entry\":\"S\"} status=路况 v0 · 围挡施工：主门 E1 临时关闭，请改走侧门 S（较 E1 多走 "
     },
     {
-      "name": "签收凭证记录入口编码 E1",
+      "name": "绕行街图已加载北/南两条路线与 E1/S/N1 三点",
+      "pass": true,
+      "detail": "routes=north,south extra=80"
+    },
+    {
+      "name": "旧单指引：归属 E1 且提示本次绕行侧门 S（多走 80 米）",
+      "pass": true,
+      "detail": "路况 v0 · 围挡绕行：本次请走侧门 S（较 E1 多走 80 米）；门牌归属 E1 不变。"
+    },
+    {
+      "name": "签收按钮提示本次绕行侧门 S",
+      "pass": true,
+      "detail": "确认签收（绕行侧门 S）"
+    },
+    {
+      "name": "第一件（柳巷旧单）实际签收地点为侧门 S",
+      "pass": true,
+      "detail": "code=S loc=真实地点：柳巷 38 号 侧门 S（围挡临时绕行入口，较 E1 多走 80 米）"
+    },
+    {
+      "name": "凭证同时记录当时走的门 S 与门牌归属 E1（未改写）",
+      "pass": true,
+      "detail": "门牌归属E1（未因路况改写）"
+    },
+    {
+      "name": "/journal 第一件：code=S、归属 resolvedCode=E1、detour=true、roadRev=0",
+      "pass": true,
+      "detail": "{\"code\":\"S\",\"resolved\":\"E1\",\"detour\":true,\"rev\":0}"
+    },
+    {
+      "name": "柳巷现址单归属 E1、当前有效入口为 S",
+      "pass": true,
+      "detail": "data-code=E1 data-effective=S"
+    },
+    {
+      "name": "N1 被设为观察对象（仅观察，不作为签收入口）",
+      "pass": true,
+      "detail": "观察对象：相邻入口 N1 — 与 E1 / S 相邻，巷内步行互通（仅观察，不作为本次签收入口）。"
+    },
+    {
+      "name": "通知到达不移动 N1（仅正常手势能移动它）",
+      "pass": true,
+      "detail": "before={\"x\":293,\"y\":61} after={\"x\":293,\"y\":61}"
+    },
+    {
+      "name": "rev0 重复通知被幂等合并（窗口内尚无路况触发的地图更新）",
+      "pass": true,
+      "detail": "{\"received\":17,\"applied\":0,\"coalesced\":17,\"stale\":0}"
+    },
+    {
+      "name": "拖动手势使 N1 随图平移（位移≈手势位移）",
+      "pass": true,
+      "detail": "N1 位移=(44,30) 手势=(45,30)"
+    },
+    {
+      "name": "关键通知①后文字指引变为「两门均关闭」",
+      "pass": true,
+      "detail": "路况 v2 · 侧门暂停：主门 E1 与侧门 S 均关闭，本次不可签收。"
+    },
+    {
+      "name": "签收资格随路况关闭（按钮警示态）",
+      "pass": true,
+      "detail": "{\"text\":\"两门关闭 · 不可签收\",\"cls\":\"sign-blocked\",\"aria\":\"true\"}"
+    },
+    {
+      "name": "两门均关闭时实际尝试签收被拒（明确提示、不上报）",
+      "pass": true,
+      "detail": "attempt={\"t\":3209,\"orderId\":\"PKG-LX-NEW-02\",\"result\":\"rejected\",\"reason\":\"both-closed\",\"rev\":2} journal=2→2"
+    },
+    {
+      "name": "第二次拖动 N1 仍随手势平移",
+      "pass": true,
+      "detail": "N1 位移=(-39,-25) 手势=(-40,-25)"
+    },
+    {
+      "name": "80 条通知全部到达：应用 2 · 合并 77 · 丢弃 1",
+      "pass": true,
+      "detail": "{\"received\":80,\"applied\":2,\"coalesced\":77,\"stale\":1}"
+    },
+    {
+      "name": "主门恢复后有效入口为 E1（迟到 rev1 侧门旧通知被丢弃）",
+      "pass": true,
+      "detail": "{\"rev\":3,\"entry\":\"E1\"}"
+    },
+    {
+      "name": "关键通知②后文字指引变为「主门 E1 已恢复」",
+      "pass": true,
+      "detail": "路况 v3 · 主门 E1 已恢复通行，临时绕行结束。"
+    },
+    {
+      "name": "首→末通知窗口内地图实际更新 ≤65 次",
+      "pass": true,
+      "detail": "25 次"
+    },
+    {
+      "name": "最长浏览器帧间隔 ≤100ms",
+      "pass": true,
+      "detail": "16.8ms"
+    },
+    {
+      "name": "关键通知①（关闭）到文字指引与签收资格变化均 ≤180ms",
+      "pass": true,
+      "detail": "指引 15.8ms / 资格 15.8ms"
+    },
+    {
+      "name": "关键通知②（恢复）到文字指引与签收资格变化均 ≤180ms",
+      "pass": true,
+      "detail": "指引 10.4ms / 资格 10.4ms"
+    },
+    {
+      "name": "80 条通知后 N1 仍保持选中",
+      "pass": true,
+      "detail": "selected=N1"
+    },
+    {
+      "name": "北/南两条路线仍可查看",
+      "pass": true,
+      "detail": "north=北线：街口 → E1（主门）→ N1 方向；用于 south=南线：街口 → 侧门 S；围挡期间实际送达路线，"
+    },
+    {
+      "name": "主门恢复后签收按钮指向 E1",
+      "pass": true,
+      "detail": "确认签收（主门 E1）"
+    },
+    {
+      "name": "第二件（柳巷现址单）实际签收地点为 E1",
+      "pass": true,
+      "detail": "code=E1"
+    },
+    {
+      "name": "/journal 第二件：code=E1、detour=false、roadRev=3",
+      "pass": true,
+      "detail": "{\"code\":\"E1\",\"detour\":false,\"rev\":3}"
+    },
+    {
+      "name": "演练套件无页面 JS 错误",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "/journal 中签收行 status=signed、code=E1、location 为真实地点",
+      "name": "演练套件无意外 console error",
       "pass": true,
-      "detail": "{\"status\":\"signed\",\"code\":\"E1\",\"location\":\"柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）\"}"
-    },
-    {
-      "name": "签收后按钮变为「已签收 ✓」且禁用（同一单不重复签）",
-      "pass": true,
-      "detail": "{\"disabled\":true,\"text\":\"已签收 ✓\"}"
-    },
-    {
-      "name": "换牌复查前查询「旧号重新分配」得到当前归属 E2（柳巷 12）",
-      "pass": true,
-      "detail": "\n    \n      \n        E2\n        柳巷 12 号 E2\n        首个可用指引\n      \n      柳巷 12 号，入口 E2：旧号 12 重新分配后的现入口，位于柳巷中段。\n      归属辨认："
-    },
-    {
-      "name": "切换到 E2 查询后，已签收凭证的真实地点仍是 E1/柳巷38（未被改写）",
-      "pass": true,
-      "detail": "真实地点：柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）"
+      "detail": ""
     },
     {
       "name": "复查面板展示换牌时间线（2024-09 换38 / 2025-06 12号重分配 E2）",
@@ -195,32 +320,37 @@
       "detail": ""
     },
     {
-      "name": "复查面板确认已签收记录「真实地点已保留」",
+      "name": "复查面板：两件均「真实地点已保留 ✓」",
       "pass": true,
-      "detail": ""
+      "detail": "badges=2"
     },
     {
-      "name": "复查面板同时给出当前柳巷 12 号 = E2 的映射",
+      "name": "复查面板可查到两件当时走的门分别为 S 与 E1",
       "pass": true,
-      "detail": ""
+      "detail": "当时走的门（签收真实入口）：柳巷 38 号 侧门 S（S） · 临时绕行（归属 E1 不变，多走 80 米）"
     },
     {
-      "name": "/api/plate-audit：签收记录 storedCode=E1 且 locationRetained=true",
+      "name": "/api/plate-audit：第一件 storedCode=S、detourOf=E1、locationRetained=true",
       "pass": true,
-      "detail": "{\"storedCode\":\"E1\",\"retained\":true,\"loc\":\"柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）\"}"
+      "detail": "{\"stored\":\"S\",\"detourOf\":\"E1\",\"retained\":true}"
     },
     {
-      "name": "/api/plate-audit：当前柳巷12映射为 E2，与签收真实地点不同（历史不可覆盖）",
+      "name": "/api/plate-audit：第二件 storedCode=E1、locationRetained=true",
       "pass": true,
-      "detail": "{\"cur12\":{\"street\":\"柳巷\",\"number\":\"12\",\"code\":\"E2\",\"label\":\"柳巷 12 号 E2（旧号重分配）\"},\"stored\":\"E1\"}"
+      "detail": "{\"stored\":\"E1\",\"retained\":true}"
     },
     {
-      "name": "工作流套件无页面 JS 错误",
+      "name": "当前柳巷12映射仍为 E2（换牌归属不受路况与签收影响）",
       "pass": true,
-      "detail": ""
+      "detail": "{\"street\":\"柳巷\",\"number\":\"12\",\"code\":\"E2\",\"label\":\"柳巷 12 号 E2（旧号重分配）\"}"
     },
     {
-      "name": "工作流套件无意外 console error",
+      "name": "/journal 两件留痕：实际签收地点分别仍为 S 和 E1",
+      "pass": true,
+      "detail": "old=S new=E1"
+    },
+    {
+      "name": "复查套件无页面 JS 错误",
       "pass": true,
       "detail": ""
     }
@@ -229,8 +359,8 @@
   "timingRace": {
     "coldFirstQuery": {
       "appWaitMs": 204,
-      "externalWallMs": 253,
-      "networkOldMs": 203,
+      "externalWallMs": 239,
+      "networkOldMs": 202,
       "mapResponsesAtGuidance": 0,
       "code": "E1",
       "serverOldDelayMs": 200
@@ -238,7 +368,7 @@
     "repeats": [
       {
         "appWaitMs": 203,
-        "externalWallMs": 258,
+        "externalWallMs": 239,
         "mapResponses": 0
       },
       {
@@ -248,53 +378,39 @@
       }
     ],
     "openMap": {
-      "appWaitMs": 457,
-      "externalWallMs": 879,
+      "appWaitMs": 476,
+      "externalWallMs": 868,
       "delta": 1,
       "total": 1,
       "partition": "e1"
     },
     "adjacent": {
-      "appWaitMs": 458,
-      "externalWallMs": 831,
+      "appWaitMs": 463,
+      "externalWallMs": 819,
       "delta": 1,
       "total": 2,
       "partition": "next"
     },
     "race": {
-      "h1ShownMsAfterRaceStart": 104,
+      "h1ShownMsAfterRaceStart": 108,
       "finalCode": "H1",
       "staleDropped": 1,
       "transitions": [
         {
-          "t": 3706.4000000003725,
+          "t": 3636.300000000745,
           "code": "H1",
           "strong": "槐巷 12 号 H1"
         }
       ],
       "flashbackAfterH1Count": 0,
-      "oldArrivedAfterHuai": true,
-      "lookupTail": [
-        {
-          "url": "/lookup?kind=old",
-          "t": 1796785410983
-        },
-        {
-          "url": "/lookup?kind=huai",
-          "t": 1796785413591
-        },
-        {
-          "url": "/lookup?kind=old",
-          "t": 1796785413699
-        }
-      ]
+      "oldArrivedAfterHuai": true
     },
     "clicks": {
       "currentEntrance": "已点开 柳巷 38 号 E1：柳巷 38 号，入口 E1：街口转入柳巷前行约 120 米，门楣为 38 号牌的院门。",
       "adjacentMarker": "已点开 相邻入口 N1：相邻入口 N1：与当前入口相邻，巷内步行可互通。"
     }
   },
-  "workflows": {
+  "pending": {
     "pending": {
       "reviewText": "\n      \n        \n          待核\n          日期不明单\n          须站点待核\n        \n        面单：12 号（街名与签发日期均缺失） ｜ 签发日期：缺失\n        缺签发日期，且“12 号”在两处都说得通：柳巷旧 12 号历史归 E1（今 38 号）、旧号重分配后归 E2；槐巷 12 号归 H1。按规则须待核，不得直接指引。\n        柳巷 38 号 E1柳巷 12 号 E2槐巷 12 号 H1\n        确认查询 → 待核结论 23 ms ｜ 指引出现前地图响应 0 次\n        提交站点待核\n      ",
       "receiptAfterSignAttempt": "该单缺签发日期且柳巷 / 槐巷两处都说得通，已置「待核」，须站点复核确认后才能签收。",
@@ -311,82 +427,174 @@
         ],
         "status": "pending_review",
         "submittedBy": "D179（派送员）",
-        "submittedAt": "2026-12-09T03:03:35.768Z",
-        "booked": 1796785415770
+        "submittedAt": "2026-12-09T08:58:27.392Z",
+        "booked": 1796806707394
       }
-    },
-    "sign": {
-      "receiptText": "\n    \n      ✓ 现场签收凭证 已签收\n      试件单号PKG-LX-OLD-01\n      试件柳巷旧单（old）\n      面单地址柳巷 12 号（旧门牌）\n      签发日期2024-03-12\n      签收员D179（派送员）\n      签收时间2026-12-09T03:03:36.536Z\n      真实地点：柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）\n      站点同步已上报站点 /sync，站点确认单号：PKG-LX-OLD-01\n      真实地点按签收时归属永久留痕；后续换牌/旧号重分配只影响当前门牌映射，不改写本凭证。\n    ",
+    }
+  },
+  "drill": {
+    "signS": {
+      "receiptText": "\n    \n      ✓ 现场签收凭证 已签收\n      试件单号PKG-LX-OLD-01\n      试件柳巷旧单（old）\n      面单地址柳巷 12 号（旧门牌）\n      签发日期2024-03-12\n      当时走的门柳巷 38 号 侧门 S（S）\n      门牌归属E1（未因路况改写）\n      签收员D179（派送员）\n      签收时间2026-12-09T08:58:28.843Z\n      真实地点：柳巷 38 号 侧门 S（围挡临时绕行入口，较 E1 多走 80 米）\n      \n      临时绕行：围挡期间 E1 临时关闭，改走 柳巷 38 号 侧门 S（路况 v0）；\n        门牌归属 E1 不变。\n      站点同步已上报站点 /sync，站点确认单号：PKG-LX-OLD-01\n      真实地点按签收时归属永久留痕；后续换牌/旧号重分配与临时路况只影响当前判定，不改写本凭证。\n    ",
+      "code": "S",
       "journalRow": {
         "id": "PKG-LX-OLD-01",
         "kind": "old",
         "orderTitle": "柳巷旧单",
         "printedAddress": "柳巷 12 号（旧门牌）",
         "issueDate": "2024-03-12",
+        "code": "S",
+        "resolvedCode": "E1",
+        "detour": true,
+        "detourReason": "围挡期间 E1 临时关闭，改走 柳巷 38 号 侧门 S",
+        "roadRev": 0,
+        "entranceName": "柳巷 38 号 侧门 S",
+        "location": "柳巷 38 号 侧门 S（围挡临时绕行入口，较 E1 多走 80 米）",
+        "status": "signed",
+        "signedBy": "D179（派送员）",
+        "signedAt": "2026-12-09T08:58:28.843Z",
+        "booked": 1796806708845
+      }
+    },
+    "drag1": {
+      "dx": 44,
+      "dy": 30
+    },
+    "drag2": {
+      "dx": -39,
+      "dy": -25
+    },
+    "drillEvents": {
+      "received": 80,
+      "applied": 2,
+      "coalesced": 77,
+      "stale": 1
+    },
+    "finalRoad": {
+      "rev": 3,
+      "entry": "E1"
+    },
+    "perf": {
+      "mapUpdatesInWindow": 25,
+      "frameMaxGapMs": 16.8,
+      "keyLatencies": {
+        "closed": {
+          "arrival": 3176,
+          "guidanceMs": 15.8,
+          "signMs": 15.8
+        },
+        "restored": {
+          "arrival": 3648,
+          "guidanceMs": 10.4,
+          "signMs": 10.4
+        }
+      }
+    },
+    "signE1": {
+      "receiptText": "\n    \n      ✓ 现场签收凭证 已签收\n      试件单号PKG-LX-NEW-02\n      试件柳巷现址（new）\n      面单地址柳巷 38 号\n      签发日期2025-11-08\n      当时走的门柳巷 38 号 E1（E1）\n      门牌归属E1（未因路况改写）\n      签收员D179（派送员）\n      签收时间2026-12-09T08:58:32.457Z\n      真实地点：柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）\n      \n      站点同步已上报站点 /sync，站点确认单号：PKG-LX-NEW-02\n      真实地点按签收时归属永久留痕；后续换牌/旧号重分配与临时路况只影响当前判定，不改写本凭证。\n    ",
+      "code": "E1",
+      "journalRow": {
+        "id": "PKG-LX-NEW-02",
+        "kind": "new",
+        "orderTitle": "柳巷现址",
+        "printedAddress": "柳巷 38 号",
+        "issueDate": "2025-11-08",
         "code": "E1",
+        "resolvedCode": "E1",
+        "detour": false,
+        "detourReason": null,
+        "roadRev": 3,
         "entranceName": "柳巷 38 号 E1",
         "location": "柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）",
         "status": "signed",
         "signedBy": "D179（派送员）",
-        "signedAt": "2026-12-09T03:03:36.536Z",
-        "booked": 1796785416537
+        "signedAt": "2026-12-09T08:58:32.457Z",
+        "booked": 1796806712459
       }
-    },
-    "audit": {
-      "panelText": "\n    \n    2024-09-01 · 柳巷旧 12 号换牌为 38 号；原入口 E1 位置与归属不变。\n    2025-06-01 · 旧号“12”后来重新分配给入口 E2；此后柳巷 12 号 = E2。\n    \n    \n      街巷当前门牌公开入口\n      \n        柳巷38 号E1 · 柳巷 38 号 E1\n        柳巷12 号E2 · 柳巷 12 号 E2（旧号重分配）\n        槐巷12 号H1 · 槐巷 12 号 H1\n      \n    \n    \n    \n      \n        PKG-LX-OLD-01 · 柳巷旧单\n        真实地点已保留 ✓\n      \n      签发日期：2024-03-12 ｜ 面单：柳巷 12 号（旧门牌） ｜ 签收于 2026-12-09T03:03:36.536Z\n      签收真实地点（凭证原值）：柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）（入口 E1）\n      按签发日期复查的当时归属：E1 —— 与签收地点一致，换牌未改写。\n    \n    已签收件保留签收时真实地点；换牌复查只比对、不改写。",
-      "api": {
-        "timeline": [
-          {
-            "date": "2024-09-01",
-            "kind": "renumber",
-            "street": "柳巷",
-            "detail": "柳巷旧 12 号换牌为 38 号；原入口 E1 位置与归属不变。"
-          },
-          {
-            "date": "2025-06-01",
-            "kind": "reassign",
-            "street": "柳巷",
-            "detail": "旧号“12”后来重新分配给入口 E2；此后柳巷 12 号 = E2。"
-          }
-        ],
-        "currentPlates": [
-          {
-            "street": "柳巷",
-            "number": "38",
-            "code": "E1",
-            "label": "柳巷 38 号 E1"
-          },
-          {
-            "street": "柳巷",
-            "number": "12",
-            "code": "E2",
-            "label": "柳巷 12 号 E2（旧号重分配）"
-          },
-          {
-            "street": "槐巷",
-            "number": "12",
-            "code": "H1",
-            "label": "槐巷 12 号 H1"
-          }
-        ],
-        "records": [
-          {
-            "id": "PKG-LX-OLD-01",
-            "kind": "old",
-            "orderTitle": "柳巷旧单",
-            "printedAddress": "柳巷 12 号（旧门牌）",
-            "issueDate": "2024-03-12",
-            "signedAt": "2026-12-09T03:03:36.536Z",
-            "storedCode": "E1",
-            "storedLocation": "柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）",
-            "storedLabel": "柳巷 38 号 E1",
-            "recheckCode": "E1",
-            "recheckStatus": "guidance",
-            "locationRetained": true
-          }
-        ],
-        "policy": "已签收件保留签收时真实地点；换牌复查只比对、不改写。"
-      }
+    }
+  },
+  "audit": {
+    "panelText": "\n    \n    2024-09-01 · 柳巷旧 12 号换牌为 38 号；原入口 E1 位置与归属不变。\n    2025-06-01 · 旧号“12”后来重新分配给入口 E2；此后柳巷 12 号 = E2。\n    \n    \n      街巷当前门牌公开入口\n      \n        柳巷38 号E1 · 柳巷 38 号 E1\n        柳巷12 号E2 · 柳巷 12 号 E2（旧号重分配）\n        槐巷12 号H1 · 槐巷 12 号 H1\n      \n    \n    \n    \n      \n        PKG-LX-OLD-01 · 柳巷旧单\n        真实地点已保留 ✓\n      \n      签发日期：2024-03-12 ｜ 面单：柳巷 12 号（旧门牌） ｜ 签收于 2026-12-09T08:58:28.843Z\n      当时走的门（签收真实入口）：柳巷 38 号 侧门 S（S） · 临时绕行（归属 E1 不变，多走 80 米）\n      签收真实地点（凭证原值）：柳巷 38 号 侧门 S（围挡临时绕行入口，较 E1 多走 80 米）\n      按签发日期复查的当时归属：E1 —— 围挡绕行件：归属未变，实际走的门为临时入口，真实地点保留。\n    \n    \n      \n        PKG-LX-NEW-02 · 柳巷现址\n        真实地点已保留 ✓\n      \n      签发日期：2025-11-08 ｜ 面单：柳巷 38 号 ｜ 签收于 2026-12-09T08:58:32.457Z\n      当时走的门（签收真实入口）：柳巷 38 号 E1（E1）\n      签收真实地点（凭证原值）：柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）\n      按签发日期复查的当时归属：E1 —— 与签收地点一致，换牌未改写。\n    \n    已签收件保留签收时真实地点；换牌复查只比对、不改写。",
+    "api": {
+      "timeline": [
+        {
+          "date": "2024-09-01",
+          "kind": "renumber",
+          "street": "柳巷",
+          "detail": "柳巷旧 12 号换牌为 38 号；原入口 E1 位置与归属不变。"
+        },
+        {
+          "date": "2025-06-01",
+          "kind": "reassign",
+          "street": "柳巷",
+          "detail": "旧号“12”后来重新分配给入口 E2；此后柳巷 12 号 = E2。"
+        }
+      ],
+      "currentPlates": [
+        {
+          "street": "柳巷",
+          "number": "38",
+          "code": "E1",
+          "label": "柳巷 38 号 E1"
+        },
+        {
+          "street": "柳巷",
+          "number": "12",
+          "code": "E2",
+          "label": "柳巷 12 号 E2（旧号重分配）"
+        },
+        {
+          "street": "槐巷",
+          "number": "12",
+          "code": "H1",
+          "label": "槐巷 12 号 H1"
+        }
+      ],
+      "records": [
+        {
+          "id": "PKG-LX-OLD-01",
+          "kind": "old",
+          "orderTitle": "柳巷旧单",
+          "printedAddress": "柳巷 12 号（旧门牌）",
+          "issueDate": "2024-03-12",
+          "signedAt": "2026-12-09T08:58:28.843Z",
+          "storedCode": "S",
+          "storedLocation": "柳巷 38 号 侧门 S（围挡临时绕行入口，较 E1 多走 80 米）",
+          "storedLabel": "柳巷 38 号 侧门 S",
+          "recheckCode": "E1",
+          "recheckStatus": "guidance",
+          "doorAtSignTime": "S",
+          "detour": true,
+          "detourOf": "E1",
+          "roadRev": 0,
+          "locationRetained": true
+        },
+        {
+          "id": "PKG-LX-NEW-02",
+          "kind": "new",
+          "orderTitle": "柳巷现址",
+          "printedAddress": "柳巷 38 号",
+          "issueDate": "2025-11-08",
+          "signedAt": "2026-12-09T08:58:32.457Z",
+          "storedCode": "E1",
+          "storedLocation": "柳巷 38 号 E1（原柳巷旧 12 号入口，换牌后位置未变）",
+          "storedLabel": "柳巷 38 号 E1",
+          "recheckCode": "E1",
+          "recheckStatus": "guidance",
+          "doorAtSignTime": "E1",
+          "detour": false,
+          "detourOf": null,
+          "roadRev": 3,
+          "locationRetained": true
+        }
+      ],
+      "detour": {
+        "extraDistanceM": 80,
+        "detourOf": {
+          "S": "E1"
+        },
+        "note": "临时路况只改变本次可走的入口，不改写门牌归属与已签收件的真实地点。"
+      },
+      "policy": "已签收件保留签收时真实地点；换牌复查只比对、不改写。"
     }
   }
 }

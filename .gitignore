@@ -61,6 +61,9 @@ Desktop.ini
 **/__pycache__/
 frontend/dist/
 **/dist/
+# 本交付的发布版 dist/ 由 build.py 可重建生成，须随仓库归档（一键启动依赖）
+!/dist
+!/dist/**
 **/build/
 coverage/
 .env
